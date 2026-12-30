@@ -5,7 +5,8 @@ import {
 } from "recharts";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000/api/summary";
+const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API_URL = `${API_BASE}/api/summary`;
 const nav = ["Overview", "Customers", "Risk scores", "What-if", "Settings"];
 
 function riskClass(risk) {
@@ -75,6 +76,13 @@ export default function App() {
 
         {data && (
           <>
+                  {error && <p className="muted">Couldn't load data: {error}</p>}
+
+        {!data && !error && (
+          <p className="muted">Loading… the free server can take up to a minute to wake up.</p>
+        )}
+
+        <section className="kpis"></section>
             <section className="kpis">
               {kpis.map((k) => (
                 <div className="card kpi" key={k.label}>
